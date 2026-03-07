@@ -34,6 +34,16 @@ body {
   font-size: 1rem;
 }
 
+.note-separator {
+  margin: 22px 0 14px;
+  border: 0;
+  border-top: 2px solid #b9b9b9;
+}
+
+.note-block {
+  color: #666;
+}
+
 .code-block {
   display: block;
   width: 100%;

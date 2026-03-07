@@ -152,6 +152,8 @@ print(f"Probability of win: {WINS / SIMULATIONS:.2f}")
 Output:
 Probability of win: 0.33
 
+    100% human written, including the code blocks. (•̀ᴗ•́)و ̑̑ (yeah)
+    100% AI generated html and css for the blog page. (≧︿≦) (duh)
   </script>
 
   <script>
@@ -171,9 +173,32 @@ Probability of win: 0.33
       buffer.length = 0;
     };
 
+    const addSeparator = () => {
+      const hr = document.createElement("hr");
+      hr.className = "note-separator";
+      blogElement.appendChild(hr);
+    };
+
+    const addNoteBlock = (buffer) => {
+      if (buffer.length === 0) {
+        return;
+      }
+      const pre = document.createElement("pre");
+      pre.className = "text-block note-block";
+      pre.textContent = buffer.join("\n");
+      blogElement.appendChild(pre);
+    };
+
     const textBuffer = [];
+    const noteBuffer = [];
+    let noteStarted = false;
 
     for (let i = 0; i < lines.length; i += 1) {
+      if (noteStarted) {
+        noteBuffer.push(lines[i]);
+        continue;
+      }
+
       if (lines[i] === "import random") {
         flushText(textBuffer);
 
@@ -192,11 +217,19 @@ Probability of win: 0.33
 
         i -= 1;
       } else {
+        if (/^100%\s*human/i.test(lines[i].trim())) {
+          flushText(textBuffer);
+          addSeparator();
+          noteStarted = true;
+          noteBuffer.push(lines[i]);
+          continue;
+        }
         textBuffer.push(lines[i]);
       }
     }
 
     flushText(textBuffer);
+    addNoteBlock(noteBuffer);
   </script>
 </body>
 </html>
