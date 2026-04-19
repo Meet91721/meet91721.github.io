@@ -147,7 +147,7 @@ Let’s see how much attention was paid to which token:
     const source = document.getElementById('md-source').textContent.replace(/^\n/, '');
     const lines = source.split('\n');
     const content = document.getElementById('content');
-    const imageLine = /^!\[(.*)\]\((.+)\)$/;
+    const imageLine = /^!\[(.*)\]\((.+)\)\s*$/;
 
     for (const line of lines) {
       const pre = document.createElement('pre');
