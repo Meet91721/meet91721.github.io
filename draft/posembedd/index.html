@@ -185,23 +185,18 @@ Looking at the attention scores, it can be seen that it paid highest attention t
       }
 
       if (/^Model[12]\s+Description:\s*$/i.test(trimmed)) {
-        const h1 = document.createElement('h1');
-        h1.textContent = trimmed;
-        content.appendChild(h1);
-        continue;
-      }
-
-      if (/^Dataset\d+\s+description:\s*$/i.test(trimmed)) {
         const h2 = document.createElement('h2');
         h2.textContent = trimmed;
         content.appendChild(h2);
         continue;
       }
 
-      const pre = document.createElement('pre');
-      pre.className = 'text-block';
-      pre.textContent = line;
-      content.appendChild(pre);
+      if (/^Dataset\d+\s+description:\s*$/i.test(trimmed)) {
+        const h3 = document.createElement('h3');
+        h3.textContent = trimmed;
+        content.appendChild(h3);
+        continue;
+      }
 
       const match = line.match(imageLine);
       if (match) {
@@ -214,7 +209,13 @@ Looking at the attention scores, it can be seen that it paid highest attention t
 
         wrap.appendChild(img);
         content.appendChild(wrap);
+        continue;
       }
+
+      const pre = document.createElement('pre');
+      pre.className = 'text-block';
+      pre.textContent = line;
+      content.appendChild(pre);
     }
   </script>
 </body>
