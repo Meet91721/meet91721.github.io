@@ -48,99 +48,139 @@ Positional embedding is a god like concept, everybody talks about it, reads abou
 In this blog we will start by making a super small and simple language model without positional embedding, train it on even more simpler dataset, will figure out cases where it fails. We will see how positional embeddings solves the problem, also by adding the visualisation of attention scores for each token.  
   
 Some basic understandings of the transformer architecture will be required for this blog. (Otherwise why would you even care about positional embeddings)  
+  
+  
+Model1 Description:  
+Our model will contain only the 3 layers:  
+   
+  
+![Input sequence](Attachments/7E9E7105-38DF-4941-A1F0-CEAA2BABF79B.png)  
+  
+  
+Torch Code:  
+![_init__(self, vocab_size, enbedding_din):](Attachments/55057714-94CD-476E-8799-C507501A09EA.png)  
+  
+We will be using CrossEntropyLoss loss function, SGD optimizer  
+  
+  
+Dataset1 description:  
+Our language will only contain numbers from 0 to 9. And the dataset will contain input of length 5 where the input is numbers in clockwise sequential order.   
 ![circular_numbers.png](Attachments/61C4E4EA-94CF-492A-B396-D83CD399174B.png)  
   
-Our language will consist only of numbers, from 0 to 9, and the first simple dataset will be only having the sequential data, like this:  
-<insert the image of dataset output here>  
-![Screenshot 2026-04-20 at 00.51.53.png](Attachments/4133DC04-D94A-4C10-9C4E-FDBAC6C8879F.png)  
+Dataset:  
   
-Our model will contain only the 3 layers:  
+![Pasted Graphic 4.png](Attachments/2A7C7704-D210-489D-B39A-8198C0592244.png)  
+  
+Trained the model on 2e-2 learning rate, and for 500 epochs. The model achieved the minimum loss of 0.0019.  
+![unknown.png](Attachments/359B9ABC-503C-4B01-B5E9-4E447EE54822.png)  
+Model’s prediction(on right) for the given input(on left):  
+![Pasted Graphic 3.png](Attachments/99B0A59E-E25E-4FB8-B582-ECB30540389D.png)  
+  
+This looks good. It looks like the model understands the pattern and can predict the next token, based on the input sequence. And it looks like the model understands the relative positions of the tokens and based on that it is predicting the next token, but before confirming that `model understands relative positioning` let us make the task a little more complex.   
   
   
-   
-![Input sequence](Attachments/9CDFA971-4A29-4B69-9A8D-084E6F8D7F0B.png)  
-  
-  
-![class Model(nn.Module):](Attachments/E7B91FA8-D968-408A-85CC-3220EBFB95D3.png)  
-<change batch_first = true here>  
-  
-We will be using CrossEntropyLoss loss function, SGD optimizer, 2e-2 learning rate, and 500 epochs. Share GitHub link here.  
-  
-<remove the loss numbers from the below and instead show it in the graph>  
-![1.169090747833252](Attachments/977C4B28-49AC-47B8-A092-39E5DFC73C79.png)  
-  
-This looks good. On a very first glance it looks as if it is able to recognise the correct pattern, and is able to predict the next character.  
-  
-Let us make the task a little more complex. Instead of just having the clockwise sequences, let us also have the anticlockwise sequence.  
-  
+Dataset2 description:  
+Instead of having only the clockwise sequences, let us also have the anticlockwise sequence.  
   
 ![circular_numbers-combined.png](Attachments/63D2D9DA-40E0-4DA7-A34E-754F24D3D8CC.png)  
+Now, our new dataset is:  
+![Pasted Graphic 5.png](Attachments/CC64DA6D-780F-4B86-A2B5-CC0733585272.png)  
   
-![13,](Attachments/3351F5A0-7761-42C5-8DC3-0B5FD5B917CF.png)  
-<Probably change this with the dataset that has sequence length of 9 like earlier>  
-Using the same model and same setup to train on this new dataset, <add GitHub link>. This is the result we get:  
+Using the same model with 5e-3 learning rate and training it for 3001 epochs. We got the minimum loss of 0.0011  
+![unknown.png](Attachments/A3F87AB3-3B38-4604-A01F-3A546E7A31AC.png)  
+And the predictions are as follows:  
+![Pasted Graphic 6.png](Attachments/D9AF4D97-DF68-4CBD-B9FC-C06E403A5A62.png)  
+Note that all the test dataset till now was same as training dataset.  
   
-![1.176846408843994](Attachments/9F6F7CA3-056F-4700-B41B-8C07CFB3AB07.png)  
+It was able to correctly verify if the input sequence is in clockwise or if it is in anticlockwise direction and then correctly predicted the next number. Seems like attention mechanism inherently has the sequential understandings and we do not need the positional embeddings at all.  
   
-Note that all the test dataset till now is a part of the eval dataset.  
-This too looks too good. It is able to predict the correct response even when our dataset consists of the clockwise and anticlockwise. Which means that attention mechanism inherently has the sequential understandings.  
+But before concluding, let us try some random and non sequential inputs:  
+Try1:  
+![[4, 3, 5, 2]](Attachments/2D8DF56E-92B2-4E9C-8BF3-8699C8F2453E.png)  
+Try2:  
+![18, 1, 0, 4]](Attachments/D2112959-93BE-4AD3-A5A3-AD0C8EC69843.png)  
   
-All that glitters is not gold.   
+Both of these are invalid and out of the training dataset, and it seems like the prediction is also some random token. But the prediction in try1 is predicted with very high probability, while the 2nd trial was predicted with not so high probability.  
+At the first glance it looks like these are all just some random prediction.  
+However, if we change the sequence of the input data in try1 and rewrite it like this:  
+5,4,3,2  
+9,0,1,2  
+5,6,7,8  
+1,0,9,8  
+Then it totally makes sense to predict whatever it predicted. Which means that the predictions are not just random predictions.  
+We wanted the model to understand the relative positions of the tokens and finally predict the next number in the sequence, however, what the model learned is that:  
+For a given set of numbers `s`, and the ending number `n` the prediction should be `p`.  
+For this reason, both the inputs: [4,3,5,2] and [5,4,3,2] are the same and hence it predicted 1. (Because latter was learned during the training time).  
   
-If we try with some random strings, like:  
-2130, the output is 9  
-1023, the output is 4  
-There is no sequence to be followed here, so this can be just some random generation, but if it is just some random generation then the probability on LM Head should be such high <give numbers>. There is something more than that.  
-If 2,1,3,0 was a sequence of 3,2,1,0 then answer would have been 9  
-If 1,0,2,3 was a sequence of 0,1,2,3 then answer would have been 4  
-  
-Probably what the model learned is that if the input contains some set of numbers and the last number is `number` then the output should be `output`.  
-There was never any positional information learned or processed.  
+The model never learned or processed any positional information. All this time the model was just trying to portray itself to be understanding the positional information, while it was just somehow memorising the inputs and outputs.  
+![ddTeD98MgS3gjmdecAugi8rsaOqLYtDBbEWT33Ur5qA.jpg.webp](Attachments/FFD722BE-C5B9-4562-B015-397C44E8B609.webp)  
+(Dog portraying itself as a lion, just like our model…)  
   
   
-So I thought of using some dataset where just memorising the available characters is not enough. So, I thought of trying the palindromes.  
   
+So I thought of using some dataset where just memorising the available characters is not enough: Palindromes.  
 ![Hey, are you](Attachments/D1C2F513-AFFF-411F-B993-7D4FBD6FC43C.jpeg)  
+(Inserting some random palindrome meme to keep the reader awake)  
   
-(Some random palindrome meme to keep the reader awake)  
-  
+Dataset3 description:  
 The new dataset contains palindromes of length 5. Models task is to predict the last or the last second element of the palindrome.  
-  
-![17, 9, 1,](Attachments/405A4D1A-D26C-417E-8E55-31154839189F.png)  
-  
-<Get suggestions on how the dataset should be displayed since now we have BOS in case of 4th number prediction>  
-<Describe the loss.>  
+![Pasted Graphic 9.png](Attachments/C8062F41-7948-469B-9C2D-FD2A430DAEFA.png)  
+(`10` is just a padding token, used when the model has the predict the last second element)  
   
   
   
-Generating a palindrome is not so different task from generating the next number in a sequence. <paraphrase this> So, all the time this model was just trying to portray itself to be <something great>, while it was just somehow memorising the inputs and outputs.  
-<insert [https://www.reddit.com/r/funny/comments/nmqnx/lion_dog/](https://www.reddit.com/r/funny/comments/nmqnx/lion_dog/)>  
+We will try the same model with a learning rate of 5e-3 and train for 7000 epochs and the minimum loss that the model achieved is 1.5219.  
+![unknown.png](Attachments/8FCA32CB-BD49-4354-B5BC-E0EFED9D056A.png)  
+   
+Most of the model’s prediction were just random guesses:  
+![Pasted Graphic 10.png](Attachments/95376425-D6A3-42F5-93C0-FB3E4222E200.png)  
+  
+Generating a palindrome is not so different/difficult task from generating the next number in a sequence, but it excels at one and fails at another.  
+  
+Model2 Description:  
+Now we will introduce the positional embeddings in our model  
+  
+![Input sequence](Attachments/3BD7DFF8-CC29-44B2-91AF-046C5F4ADB74.png)  
   
   
-Now, just for the illustration purpose, we will keep the positional embeddings simple. And change our model as below:  
-<show with the git diff colour changes just in the model>  
+![_init_(self, vocab_size, enbedding_din):](Attachments/139F07C7-93C7-41E4-A015-46FE675B88AB.png)  
+With a learning rate of 1e-2 and trained for 5000 epochs, the model achieved the minimum loss of 0.002.  
   
-![self.esbedding = nn.Enbedding(vocab_size, eebedding_dia)](Attachments/6AD1ADA6-79B1-44B9-8FA7-BAF9F16FCE8F.png)  
-<make changes such that added lines appears green in colour>  
+![unknown.png](Attachments/A15E9532-3C44-40B4-887A-D598B416FE54.png)  
   
-  
-Here is how it performed:  
-![4.030, 522102, ®1, ((4, 8, 4, 8), 4), İ(28, 8, 3, 8), 3), ((8, 3, 8, 3), 8), ((28, 2, 8, 5), ell](Attachments/9A51F65A-1026-4473-AB92-CFEB2B7E73F1.png)  
+It looks like the model is trained correctly.   
+But as the saying goes **"દૂધનો દાઝ્યો છાશ પણ ફૂંકીને પીવે"** (Dudh no dajyo chhas pan fuki ne pive) (**“Once bitten, twice shy.”** equivalent), I won’t believe this until I have some strong evidence that proves the model is actually understanding and paying attention to positions.  
   
   
-It looks like the model is trained correctly. But as the saying goes **"દૂધનો દાઝ્યો છાશ પણ ફૂંકીને પીવે"** (Dudh no dajyo chhas pan fuki ne pive) (**“Once bitten, twice shy.”**  
- equivalent), I won’t believe this until I have some strong evidence that says that   
-  
+![sceptic cat](Attachments/2E4F70C2-77AF-4AE9-B4EE-35B168BE14AB.png)  
   
   
 Let’s see how much attention was paid to which token:  
-![Seq: tensor([4, 5, 5, 5], device='cuda:0') -> Target: 4, Pred: 4](Attachments/7B90728F-D7B7-45ED-95BB-CBB1D3943FAB.png)  
-![eq: tensor([10, 4, 5, 5], device='cuda:0') -> Target: 5, Pred: 5](Attachments/FE44C30C-9516-4B06-97D2-1A4820BB70BC.png)  
-<describe why one 5 got higher score and another almost got ignored>  
-![Seq: tensor([4, 6, 2, 6], device='cuda:0') -> Target: 4, Pred: 4](Attachments/B3620EF8-E776-4CED-8F97-EA193BC70D9B.png)  
-![eq: tensor([10, |](Attachments/E5EC88C6-B29B-4E1E-8786-D78B816B12A5.png)  
-![Seq: tensor([7, 5, 0, 5], device='cuda:0') -> Target: 7, Pred: 7](Attachments/EEC766C3-0C5B-48B1-8240-E8F426E88F7C.png)  
-<should the bg of images be black or white; I think white>  
+  
+  
+For the sequence: [0,3,6,3], it is supposed to pay the highest attention to the token at the 0th place for predicting the last element of a palindrome:  
+![Seq: tensor([0, 3, 6, 3], device='cuda:0') -> Target: 0, Pred: 0](Attachments/A530A72E-A1A5-467C-8320-337A7A544CB6.png)  
+As we can see that for the last query token 3 the highest score was given to the first key token 0.  
+  
+Now, let us see and example of repetition:  
+  
+For a sequence [0,7,0,7], there are 2 zeroes present in the input but the model correctly pays highest attention to the first 0 and ignores the 0 at 3rd position.  
+![Seq: tensor([O, 7, 0, 7], device='cuda:0') -> Target: 0, Pred: 0](Attachments/A47C0630-665A-4600-8C0D-DF314D94449B.png)  
+  
+An example for predicting last second token:  
+Input: [10,2,5,2]  
+As mentioned above, 10 is just a padding token and can be ignored.  
+The elements in sequence are just 2,5,2  
+Which means that it has to next predict 5.  
+Looking at the attention scores, it can be seen that it paid highest attention to the token 5.  
+  
+![Seq: tensor([10, 2, 5, 2], device='cuda:0') -> Target: 5, Pred: 5](Attachments/08154565-5AED-4109-94FB-16A38C5CC4E8.png)  
+  
+  
+  
+  
+  
+<Just like always I don’t know how to end this conversation; conclusion???>  
   </script>
 
   <script>
