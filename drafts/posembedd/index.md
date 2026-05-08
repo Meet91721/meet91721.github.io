@@ -20,9 +20,20 @@ Our model will contain only the 3 layers:
 </div>
 
 **Torch Code:**
-<div class="img-wrap">
-  <img src="{{ '/assets/images/55057714-94CD-476E-8799-C507501A09EA.png' | relative_url }}" alt="_init__(self, vocab_size, enbedding_din):">
-</div>
+```python
+class Model(nn.Module):
+    def __init__(self, vocab_size, embedding_dim):
+        super(Model, self).__init__()
+        self.embedding = nn.Embedding(vocab_size, embedding_dim)
+        self.attention = nn.MultiheadAttention(embedding_dim, num_heads=1, batch_first=True)
+        self.fc = nn.Linear(embedding_dim, vocab_size)
+
+    def forward(self, x):
+        embedded = self.embedding(x)
+        attn_output, _ = self.attention(embedded, embedded, embedded)
+        output = self.fc(attn_output)
+        return output
+```
 
 We will be using CrossEntropyLoss loss function, SGD optimizer
 
