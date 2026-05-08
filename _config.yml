@@ -1,0 +1,21 @@
+title: Meet Amin
+email: ma91721@gmail.com
+description: >-
+  Personal blog and portfolio of Meet Amin.
+baseurl: ""
+url: "https://meet91721.github.io"
+
+markdown: kramdown
+theme: minima
+plugins:
+  - jekyll-feed
+
+# Exclude these files from being processed by Jekyll
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
