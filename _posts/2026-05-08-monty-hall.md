@@ -150,4 +150,5 @@ print(f"Probability of win: {WINS / SIMULATIONS:.2f}")
 ---
 
 100% human written, including the code blocks. (•̀ᴗ•́)و ̑̑ (yeah)
+
 100% AI generated html and css for the blog page. (≧︿≦) (duh)

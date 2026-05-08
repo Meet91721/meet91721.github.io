@@ -2,6 +2,64 @@
 layout: default
 ---
 <style>
+  .post-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 40px;
+  }
+
+  .toc-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #666;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    font-weight: normal;
+  }
+
+  .toc {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.95rem;
+    border-left: 1px solid #e1e4e8;
+  }
+
+  .toc li {
+    margin-bottom: 8px;
+  }
+
+  .toc a {
+    text-decoration: none;
+    color: #444;
+    display: block;
+    padding-left: 16px;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+  }
+
+  .toc a:hover {
+    color: #111;
+  }
+
+  .toc .sub-item {
+    padding-left: 32px;
+    font-size: 0.85rem;
+    color: #666;
+  }
+
+  .post-main {
+    flex-grow: 1;
+    min-width: 0;
+  }
+
   .page-title {
     margin: 0 0 16px;
     font-size: 2.5rem;
@@ -65,6 +123,29 @@ layout: default
     border-radius: 4px;
   }
 
+  @media (max-width: 1024px) {
+    .post-container {
+      flex-direction: column;
+    }
+    .sidebar {
+      width: 100%;
+      position: static;
+      margin-bottom: 30px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 20px;
+    }
+    .toc {
+      border-left: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .toc a {
+      padding-left: 0;
+      border-left: none;
+    }
+  }
+
   @media (max-width: 768px) {
     .page-title {
       font-size: 1.8rem;
@@ -72,10 +153,25 @@ layout: default
   }
 </style>
 
-<article class="post">
-  <h1 class="page-title">{{ page.title }}</h1>
-  <div class="post-content">
-    {{ content }}
-  </div>
-</article>
+<div class="post-container">
+  {% if page.toc %}
+  <aside class="sidebar">
+    <h2 class="toc-title">Contents</h2>
+    <ul class="toc">
+      <li><a href="#model-1">Model 1</a></li>
+      <li><a href="#dataset-1" class="sub-item">Dataset 1</a></li>
+      <li><a href="#dataset-2" class="sub-item">Dataset 2</a></li>
+      <li><a href="#dataset-3" class="sub-item">Dataset 3</a></li>
+      <li><a href="#model-2">Model 2</a></li>
+    </ul>
+  </aside>
+  {% endif %}
+
+  <article class="post-main">
+    <h1 class="page-title">{{ page.title }}</h1>
+    <div class="post-content">
+      {{ content }}
+    </div>
+  </article>
+</div>
 

@@ -2,6 +2,7 @@
 layout: post
 title: "Positional Embedding, empirically!"
 date: 2026-05-08
+toc: true
 ---
 
 Positional embedding is a god like concept, everybody talks about it, reads about it(paper/scriptures), but barely anyone seems to explain it correctly.
@@ -10,7 +11,7 @@ In this blog we will start by making a super small and simple language model wit
 
 Some basic understandings of the transformer architecture will be required for this blog. (Otherwise why would you even care about positional embeddings)
 
-## Model 1 Description:
+<h2 id="model-1">Model 1 Description:</h2>
 
 Our model will contain only the 3 layers:
 
@@ -25,7 +26,7 @@ Our model will contain only the 3 layers:
 
 We will be using CrossEntropyLoss loss function, SGD optimizer
 
-### Dataset 1 description:
+<h3 id="dataset-1">Dataset 1 description:</h3>
 
 Our language will only contain numbers from 0 to 9. And the dataset will contain input of length 5 where the input is numbers in clockwise sequential order.
 
@@ -53,7 +54,7 @@ Trained the model on 2e-2 learning rate, and for 500 epochs. The model achieved 
 
 This looks good. It looks like the model understands the pattern and can predict the next token, based on the input sequence. And it looks like the model understands the relative positions of the tokens and based on that it is predicting the next token, but before confirming that `model understands relative positioning` let us make the task a little more complex.
 
-### Dataset 2 description:
+<h3 id="dataset-2">Dataset 2 description:</h3>
 
 Instead of having only the clockwise sequences, let us also have the anticlockwise sequence.
 
@@ -97,13 +98,11 @@ But before concluding, let us try some random and non sequential inputs:
 
 Both of these are invalid and out of the training dataset, and it seems like the prediction is also some random token. But the prediction in try 1 is predicted with very high probability, while the 2nd trial was predicted with not so high probability.
 At the first glance it looks like these are all just some random prediction.
-
-However, if we change the sequence of the input data in try 1 and rewrite it like this:
+However, if we change the sequence of the input data in try1 and rewrite it like this:
 5,4,3,2
 9,0,1,2
 5,6,7,8
 1,0,9,8
-
 Then it totally makes sense to predict whatever it predicted. Which means that the predictions are not just random predictions.
 We wanted the model to understand the relative positions of the tokens and finally predict the next number in the sequence, however, what the model learned is that:
 For a given set of numbers `s`, and the ending number `n` the prediction should be `p`.
@@ -116,6 +115,8 @@ The model never learned or processed any positional information. All this time t
 </div>
 (Dog portraying itself as a lion, just like our model…)
 
+
+
 So I thought of using some dataset where just memorising the available characters is not enough: Palindromes.
 
 <div class="img-wrap">
@@ -123,7 +124,7 @@ So I thought of using some dataset where just memorising the available character
 </div>
 (Inserting some random palindrome meme to keep the reader awake)
 
-### Dataset 3 description:
+<h3 id="dataset-3">Dataset 3 description:</h3>
 
 The new dataset contains palindromes of length 5. Models task is to predict the last or the last second element of the palindrome.
 
@@ -132,12 +133,14 @@ The new dataset contains palindromes of length 5. Models task is to predict the 
 </div>
 (`10` is just a padding token, used when the model has the predict the last second element)
 
+
+
 We will try the same model with a learning rate of 5e-3 and train for 7000 epochs and the minimum loss that the model achieved is 1.5219.
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/8FCA32CB-BD49-4354-B5BC-E0EFED9D056A.png' | relative_url }}" alt="unknown.png">
 </div>
-
+   
 Most of the model’s prediction were just random guesses:
 
 <div class="img-wrap">
@@ -146,13 +149,14 @@ Most of the model’s prediction were just random guesses:
 
 Generating a palindrome is not so different/difficult task from generating the next number in a sequence, but it excels at one and fails at another.
 
-## Model 2 Description:
+<h2 id="model-2">Model 2 Description:</h2>
 
 Now we will introduce the positional embeddings in our model
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/3BD7DFF8-CC29-44B2-91AF-046C5F4ADB74.png' | relative_url }}" alt="Input sequence">
 </div>
+
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/139F07C7-93C7-41E4-A015-46FE675B88AB.png' | relative_url }}" alt="_init_(self, vocab_size, enbedding_din):">
@@ -164,14 +168,17 @@ With a learning rate of 1e-2 and trained for 5000 epochs, the model achieved the
   <img src="{{ '/assets/images/A15E9532-3C44-40B4-887A-D598B416FE54.png' | relative_url }}" alt="unknown.png">
 </div>
 
-It looks like the model is trained correctly.
-But as the saying goes **"દૂધનો દાઝ્યો છાશ પણ ફૂંકીને પીવે"** (Dudh no dajyo chhas pan fuki ne pive) (**“Once bitten, twice shy.”** equivalent), I won’t believe this until I have some strong evidence that proves the model is actually understanding and paying attention to positions.
+It looks like the model is trained correctly.   
+But as the saying goes **"દૂધનો દાઝ્યો છાશ પણ ફૂંકીને પીવે"** (Dudh no dajyo chhas pan fuki ne pive) (**“Once bitten, twice shy.”** equivalent), I won’t believe this until I have some strong evidence that proves the model is actually understanding and paying attention to positions.
+
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/2E4F70C2-77AF-4AE9-B4EE-35B168BE14AB.png' | relative_url }}" alt="sceptic cat">
 </div>
 
+
 Let’s see how much attention was paid to which token:
+
 
 For the sequence: [0,3,6,3], it is supposed to pay the highest attention to the token at the 0th place for predicting the last element of a palindrome:
 
@@ -199,4 +206,5 @@ Looking at the attention scores, it can be seen that it paid highest attention t
   <img src="{{ '/assets/images/08154565-5AED-4109-94FB-16A38C5CC4E8.png' | relative_url }}" alt="Seq: tensor([10, 2, 5, 2], device='cuda:0') -> Target: 5, Pred: 5">
 </div>
 
-&lt;Just like always I don’t know how to end this conversation; conclusion???&gt;
+
+<Just like always I don’t know how to end this conversation; conclusion???>
