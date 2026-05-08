@@ -6,9 +6,15 @@ baseurl: ""
 url: "https://meet91721.github.io"
 
 markdown: kramdown
+highlighter: rouge
 theme: minima
 plugins:
   - jekyll-feed
+
+kramdown:
+  syntax_highlighter_opts:
+    block_code_attr: 'class="highlight"'
+
 
 # Exclude these files from being processed by Jekyll
 exclude:
