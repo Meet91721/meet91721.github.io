@@ -53,7 +53,7 @@ Task: Given a sequence of 4 numbers, predict the 5th number.
   <img src="{{ '/assets/images/2A7C7704-D210-489D-B39A-8198C0592244.png' | relative_url }}" alt="Pasted Graphic 4.png">
 </div>
 
-Trained the model on 2e-2 learning rate, and for 500 epochs. The model achieved the minimum loss of 0.0019.
+Trained the model on 2e-2 learning rate, and for 500 epochs. The model achieved the minimum loss of 0.0019. [Model1-Dataset1](https://github.com/Meet91721/positional-embeddings/blob/main/code1.ipynb)
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/359B9ABC-503C-4B01-B5E9-4E447EE54822.png' | relative_url }}" alt="unknown.png">
@@ -81,7 +81,7 @@ Now, our new dataset is:
   <img src="{{ '/assets/images/CC64DA6D-780F-4B86-A2B5-CC0733585272.png' | relative_url }}" alt="Pasted Graphic 5.png">
 </div>
 
-Using the same model with 5e-3 learning rate and training it for 3001 epochs. We got the minimum loss of 0.0011
+Using the same model with 5e-3 learning rate and training it for 3001 epochs. We got the minimum loss of 0.0011. [Model1-Dataset2](https://github.com/Meet91721/positional-embeddings/blob/main/code2.ipynb)
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/A3F87AB3-3B38-4604-A01F-3A546E7A31AC.png' | relative_url }}" alt="unknown.png">
@@ -141,7 +141,7 @@ If the model really understands the token positioning, then it should also be ab
 
 
 
-We will try the same model with a learning rate of 5e-3 and train for 7000 epochs and the minimum loss that the model achieved is 1.5219.
+We will try the same model with a learning rate of 5e-3 and train for 7000 epochs and the minimum loss that the model achieved is 1.5219. [Model1-Dataset3](https://github.com/Meet91721/positional-embeddings/blob/main/code3.ipynb)
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/8FCA32CB-BD49-4354-B5BC-E0EFED9D056A.png' | relative_url }}" alt="unknown.png">
@@ -191,7 +191,7 @@ class Model(nn.Module):
 {% endhighlight %}
 </div>
 
-With a learning rate of 1e-2 and trained for 5000 epochs, the model achieved the minimum loss of 0.002.
+With a learning rate of 1e-2 and trained for 5000 epochs, the model achieved the minimum loss of 0.002. [Model2-Dataset3](https://github.com/Meet91721/positional-embeddings/blob/main/code4.ipynb)
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/A15E9532-3C44-40B4-887A-D598B416FE54.png' | relative_url }}" alt="unknown.png">
