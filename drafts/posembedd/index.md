@@ -5,9 +5,9 @@ date: 2026-05-08
 toc: true
 ---
 
-Positional embedding is a god like concept, everybody talks about it, reads about it(papers/scriptures), but barely anyone seems to explain it correctly.
+Positional embedding is a god like concept, everybody talks about it, reads about it(papers/scriptures), but barely anyone seems to explain it intuitively.
 
-In this blog we will start by making a super small and simple language model without positional embedding, train it on even more simpler dataset, and then keep increasing the difficulty of the dataset, will figure out cases where it fails. We will add visualization of attention scores for each token to see how positional embeddings solves the problem.
+In this blog we will start by making a super small and simple language model without positional embedding, train it on even more simpler dataset, and then keep increasing the difficulty of the dataset, until we figure out cases where it fails. We will add visualization of attention scores for each token to see how positional embeddings solves the problem.
 
 Some basic understandings of the transformer architecture will be required for this blog. (Otherwise why would you even care about positional embeddings)
 
@@ -217,7 +217,7 @@ For the sequence: [0,3,6,3], it is supposed to pay the highest attention to the 
 As we can see that for the last query token 3 the highest score was given to the first key token 0.  
 
 ___
-Now, let us see and example of repetition:
+Now, let us see an example of repetition:
 
 For a sequence [0,7,0,7], there are 2 zeroes present in the input but the model correctly pays highest attention to the first 0 and ignores the 0 at 3rd position.  
 
@@ -257,7 +257,7 @@ Positional embeddings allow the model to distinguish between identical tokens us
 
 ---
 
-Thanks [@lakshit](https://x.com/lakshitkava), [@Pal_J](https://codeforces.com/profile/Pal_J) and [@realdinskid](https://tracker.gg/valorant/profile/riot/realdinskid%236247/) for reviewing the blog.  
+Thanks [@lakshit](https://x.com/lakshitkava), [@Pal_J](https://codeforces.com/profile/Pal_J), [@realdinskid](https://tracker.gg/valorant/profile/riot/realdinskid%236247/) and [@bloatware](https://dwijbavisi.github.io/bloatware/pages/ideas/readMe/index.html) for reviewing the blog.  
 Also, thanks to [lightning-ai](https://lightning.ai/) for providing free GPU resources to train the models.
 
 ### Further Reading & Resources
@@ -273,7 +273,7 @@ For more discussion, you can reach out to me at [ma91721@gmail.com](mailto:ma917
 
 ---
 
-100% human written, including the code blocks. (•̀ᴗ•́)و ̑̑ (yeah)
+100% human written, (except the visualizations). (•̀ᴗ•́)و ̑̑ (yeah)
 
 100% AI generated html and css for the blog page. (≧︿≦) (duh)
 
