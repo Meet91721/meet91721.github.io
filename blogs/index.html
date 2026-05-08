@@ -28,14 +28,33 @@ title: "Meet Amin - Blogs"
 </style>
 
 {% assign blog_pages = site.pages | where: "blog", true %}
-{% assign blogs = site.posts | concat: blog_pages | sort: "date" | reverse %}
-{% assign postsByYear = blogs | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% assign postsByYear = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% assign blogPagesByYear = blog_pages | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% capture post_year_names %}{% for year in postsByYear %}|{{ year.name }}|{% endfor %}{% endcapture %}
 
 {% for year in postsByYear %}
   <h2 class="year">{{ year.name }}</h2>
   <ul class="blog-list">
+    {% for post in blog_pages %}
+      {% assign post_year = post.date | date: '%Y' %}
+      {% if post_year == year.name %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% endif %}
+    {% endfor %}
     {% for post in year.items %}
       <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
     {% endfor %}
   </ul>
+{% endfor %}
+
+{% for year in blogPagesByYear %}
+  {% capture year_token %}|{{ year.name }}|{% endcapture %}
+  {% unless post_year_names contains year_token %}
+    <h2 class="year">{{ year.name }}</h2>
+    <ul class="blog-list">
+      {% for post in year.items %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endunless %}
 {% endfor %}
