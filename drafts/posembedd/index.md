@@ -257,7 +257,8 @@ Positional embeddings allow the model to distinguish between identical tokens us
 
 ---
 
-Thanks [@lakshit](https://x.com/lakshitkava), [@Pal_J](https://codeforces.com/profile/Pal_J) and [@realdinskid](https://tracker.gg/valorant/profile/riot/realdinskid%236247/) for reviewing the blog.
+Thanks [@lakshit](https://x.com/lakshitkava), [@Pal_J](https://codeforces.com/profile/Pal_J) and [@realdinskid](https://tracker.gg/valorant/profile/riot/realdinskid%236247/) for reviewing the blog.  
+Also, thanks to [lightning-ai](https://lightning.ai/) for providing free GPU resources to train the models.
 
 ### Further Reading & Resources
 You may refer to these blogs/videos for more on embeddings and neural networks:
@@ -265,4 +266,16 @@ You may refer to these blogs/videos for more on embeddings and neural networks:
 *   **Word Embedding** - [Lilian Weng](https://lilianweng.github.io/posts/2017-10-15-word-embedding/)
 *   **Rotary Position Embedding** - [Martin Krasser](https://krasserm.github.io/2022/12/13/rotary-position-embedding/)
 *   **Neural Networks Playlist** - [3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) (I haven’t watched this, but have heard good things about it)
+
+---
+
+For more discussion, you can reach out to me at [ma91721@gmail.com](mailto:ma91721@gmail.com).
+
+---
+
+100% human written, including the code blocks. (•̀ᴗ•́)و ̑̑ (yeah)
+
+100% AI generated html and css for the blog page. (≧︿≦) (duh)
+
+
 
