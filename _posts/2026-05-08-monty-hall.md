@@ -2,6 +2,7 @@
 layout: post
 title: Figuring out Monty Hall
 date: 2026-05-08
+permalink: /blogs/monty/
 ---
 
 Recently, YouTube recommended me a clip from the movie 21 regarding Monty Hall problem. This wasn't my first time reading this problem. And every time I have read this problem earlier I thought of not looking at the solution and try to figure out myself.
