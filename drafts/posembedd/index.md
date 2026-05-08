@@ -255,3 +255,14 @@ In this case, the "apple" from the doctor’s recommendation will have a higher 
 
 Positional embeddings allow the model to distinguish between identical tokens used in different contexts.
 
+---
+
+Thanks [@lakshit](https://x.com/lakshitkava), [@Pal_J](https://codeforces.com/profile/Pal_J) and [@realdinskid](https://tracker.gg/valorant/profile/riot/realdinskid%236247/) for reviewing the blog.
+
+### Further Reading & Resources
+You may refer to these blogs/videos for more on embeddings and neural networks:
+
+*   **Word Embedding** - [Lilian Weng](https://lilianweng.github.io/posts/2017-10-15-word-embedding/)
+*   **Rotary Position Embedding** - [Martin Krasser](https://krasserm.github.io/2022/12/13/rotary-position-embedding/)
+*   **Neural Networks Playlist** - [3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) (I haven’t watched this, but have heard good things about it)
+
