@@ -27,7 +27,9 @@ title: "Meet Amin - Blogs"
   }
 </style>
 
-{% assign postsByYear = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% assign blog_pages = site.pages | where: "blog", true %}
+{% assign blogs = site.posts | concat: blog_pages | sort: "date" | reverse %}
+{% assign postsByYear = blogs | group_by_exp: "post", "post.date | date: '%Y'" %}
 
 {% for year in postsByYear %}
   <h2 class="year">{{ year.name }}</h2>

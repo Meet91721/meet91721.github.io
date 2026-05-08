@@ -106,8 +106,8 @@
     {% endfor %}
   {% endif %}
 </head>
-<body{% if page.path == 'drafts/posembedd/index.md' %} class="posembedd-page"{% endif %}>
-  <main class="container{% if page.path == 'drafts/posembedd/index.md' %} posembedd-shell{% endif %}">
+<body{% if page.wide_layout %} class="posembedd-page"{% endif %}>
+  <main class="container{% if page.wide_layout %} posembedd-shell{% endif %}">
     <header class="header">
       <h1 class="name"><a href="/">Meet Amin</a></h1>
 

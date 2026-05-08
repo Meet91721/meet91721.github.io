@@ -2,6 +2,8 @@
 layout: post
 title: "Positional Embedding, empirically!"
 date: 2026-05-08
+blog: true
+wide_layout: true
 toc: true
 ---
 
@@ -276,6 +278,5 @@ For more discussion, you can reach out to me at [ma91721@gmail.com](mailto:ma917
 100% human written, (except the visualizations). (•̀ᴗ•́)و ̑̑ (yeah)
 
 100% AI generated html and css for the blog page. (≧︿≦) (duh)
-
 
 
