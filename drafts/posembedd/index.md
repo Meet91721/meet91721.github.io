@@ -174,7 +174,7 @@ Now we will introduce the positional embeddings in our model
 
 **Torch Code:**
 <div class="model-diff-code">
-{% highlight python %}
+{% highlight python mark_lines="5 10" %}
 class Model(nn.Module):
     def __init__(self, vocab_size, embedding_dim):
         super(Model, self).__init__()
@@ -198,7 +198,7 @@ With a learning rate of 1e-2 and trained for 5000 epochs, the model achieved the
 </div>
 
 It looks like the model is trained correctly.   
-But as the saying goes **"દૂધનો દાઝ્યો છાશ પણ ફૂંકીને પીવે"** (Dudh no dajyo chhas pan fuki ne pive) (**“Once bitten, twice shy.”** equivalent), I won’t believe this until I have some strong evidence that proves the model is actually understanding and paying attention to positions.
+But as the saying goes **"દૂધનો દાઝ્યો છાશ પણ ફૂંકીને પીવે"** (Dudh no dajyo chhas pan fuki ne pive) (**“Once bitten, twice shy.”** equivalent), I won’t believe this until I have some strong evidence that proves the model is actually understanding and paying attention to positions.
 
 
 <div class="img-wrap">
@@ -238,4 +238,20 @@ Looking at the attention scores, it can be seen that it paid highest attention t
 </div>
 
 
-<Just like always I don’t know how to end this conversation; conclusion???>
+## Real-world Positional Embedding
+
+These experiments used simple numbers and small models so that anyone can easily reproduce the results without high hardware requirements.  
+But how is positional embedding used in case of natural language? (Note that the below examples are inspired from a friend who was inspired from 3b1b video)
+
+In the case of Adjectives
+Consider the English sentence: "The quick brown fox over the lazy dog."
+
+here if we would visualise the attention scores (assuming bidirectional transformer architecture), the adjective tokens "quick" and "brown" will pay attention to the token "fox" and the adjective token "lazy" will pay attention to "dog".
+
+In the case of Polysemy
+Consider this sentence: "apple is a tech company, and I like eating apple a lot. Doctor recommends eating apple is a good habit."
+
+In this case, the "apple" from the doctor’s recommendation will have a higher attention score to the "apple" which I like to eat, compared to the one which is a tech company. 
+
+Positional embeddings allow the model to distinguish between identical tokens used in different contexts.
+
