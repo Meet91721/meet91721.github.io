@@ -5,9 +5,9 @@ date: 2026-05-08
 toc: true
 ---
 
-Positional embedding is a god like concept, everybody talks about it, reads about it(paper/scriptures), but barely anyone seems to explain it correctly.
+Positional embedding is a god like concept, everybody talks about it, reads about it(papers/scriptures), but barely anyone seems to explain it correctly.
 
-In this blog we will start by making a super small and simple language model without positional embedding, train it on even more simpler dataset, will figure out cases where it fails. We will see how positional embeddings solves the problem, also by adding the visualisation of attention scores for each token.
+In this blog we will start by making a super small and simple language model without positional embedding, train it on even more simpler dataset, and then keep increasing the difficulty of the dataset, will figure out cases where it fails. We will add visualization of attention scores for each token to see how positional embeddings solves the problem.
 
 Some basic understandings of the transformer architecture will be required for this blog. (Otherwise why would you even care about positional embeddings)
 
@@ -35,11 +35,13 @@ class Model(nn.Module):
         return output
 ```
 
-We will be using CrossEntropyLoss loss function, SGD optimizer
+We will be using CrossEntropyLoss loss function, SGD optimizer for both the models in this blog.
 
-<h3 id="dataset-1">Dataset 1 description:</h3>
+<h3 id="dataset-1">Dataset 1: Clockwise Sequence</h3>
 
-Our language will only contain numbers from 0 to 9. And the dataset will contain input of length 5 where the input is numbers in clockwise sequential order.
+Vocabulary: Digits 0 through 9.  
+Sequence: A continuous circular clockwise sequence (0 to 1 to 2 ... to 9 to 0).  
+Task: Given a sequence of 4 numbers, predict the 5th number.
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/61C4E4EA-94CF-492A-B396-D83CD399174B.png' | relative_url }}" alt="circular_numbers.png">
@@ -65,9 +67,9 @@ Trained the model on 2e-2 learning rate, and for 500 epochs. The model achieved 
 
 This looks good. It looks like the model understands the pattern and can predict the next token, based on the input sequence. And it looks like the model understands the relative positions of the tokens and based on that it is predicting the next token, but before confirming that `model understands relative positioning` let us make the task a little more complex.
 
-<h3 id="dataset-2">Dataset 2 description:</h3>
+<h3 id="dataset-2">Dataset 2: Bidirectional Challenge</h3>
 
-Instead of having only the clockwise sequences, let us also have the anticlockwise sequence.
+Instead of having only the clockwise sequences, let us also have the anticlockwise sequence. If the model is understanding the relative positions of the tokens, then it should be able to understand that the input sequence is in anticlockwise direction and predict the next token accordingly.
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/63D2D9DA-40E0-4DA7-A34E-754F24D3D8CC.png' | relative_url }}" alt="circular_numbers-combined.png">
@@ -135,14 +137,14 @@ So I thought of using some dataset where just memorising the available character
 </div>
 (Inserting some random palindrome meme to keep the reader awake)
 
-<h3 id="dataset-3">Dataset 3 description:</h3>
+<h3 id="dataset-3">Dataset 3: Palindrome sequences</h3>
 
-The new dataset contains palindromes of length 5. Models task is to predict the last or the last second element of the palindrome.
+If the model really understands the token positioning, then it should also be able to say the character present at a particular position. So our new dataset will contain palindromes of length 5, and the model's task is to predict the last or the second last element of the palindrome.
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/C8062F41-7948-469B-9C2D-FD2A430DAEFA.png' | relative_url }}" alt="Pasted Graphic 9.png">
 </div>
-(`10` is just a padding token, used when the model has the predict the last second element)
+(Note that we are introducing `10` as a padding token, it will be used when the model has to predict the second last element; to make the sequence of length 5, we will pad the input sequence with 10 at the beginning)
 
 
 
