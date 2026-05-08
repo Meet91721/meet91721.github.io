@@ -69,7 +69,7 @@ This looks good. It looks like the model understands the pattern and can predict
 
 <h3 id="dataset-2">Dataset 2: Bidirectional Challenge</h3>
 
-Instead of having only the clockwise sequences, let us also have the anticlockwise sequence. If the model is understanding the relative positions of the tokens, then it should be able to understand that the input sequence is in anticlockwise direction and predict the next token accordingly.
+Instead of having only the clockwise sequences, let us also have the anticlockwise sequence. If the model is understanding the relative positions of the tokens, then it should be able to understand if the input sequence is in clockwise direction or anticlockwise direction and predict the next token accordingly.
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/63D2D9DA-40E0-4DA7-A34E-754F24D3D8CC.png' | relative_url }}" alt="circular_numbers-combined.png">
@@ -93,9 +93,9 @@ And the predictions are as follows:
   <img src="{{ '/assets/images/D9AF4D97-DF68-4CBD-B9FC-C06E403A5A62.png' | relative_url }}" alt="Pasted Graphic 6.png">
 </div>
 
-Note that all the test dataset till now was same as training dataset.
+(Note that all the test dataset till now was same as training dataset.)
 
-It was able to correctly verify if the input sequence is in clockwise or if it is in anticlockwise direction and then correctly predicted the next number. Seems like attention mechanism inherently has the sequential understandings and we do not need the positional embeddings at all.
+It was able to correctly verify if the input sequence is in clockwise or if it is in anticlockwise direction and then correctly predicted the next number. Seems like attention mechanism inherently has the sequential understandings and we do not need the positional embeddings at all!!
 
 But before concluding, let us try some random and non sequential inputs:
 
@@ -109,28 +109,21 @@ But before concluding, let us try some random and non sequential inputs:
   <img src="{{ '/assets/images/D2112959-93BE-4AD3-A5A3-AD0C8EC69843.png' | relative_url }}" alt="18, 1, 0, 4]">
 </div>
 
-Both of these are invalid and out of the training dataset, and it seems like the prediction is also some random token. But the prediction in try 1 is predicted with very high probability, while the 2nd trial was predicted with not so high probability.
+Both of these are invalid and out of the training dataset, and it seems like the prediction is also some random token.  
+Somehow the predictions in try 1 is predicted with very high probabilities, while the 2nd trial was predicted with relatively lesser probabilities.  
 At the first glance it looks like these are all just some random prediction.
 However, if we change the sequence of the input data in try1 and rewrite it like this:
-5,4,3,2
-9,0,1,2
-5,6,7,8
-1,0,9,8
-Then it totally makes sense to predict whatever it predicted. Which means that the predictions are not just random predictions.
-We wanted the model to understand the relative positions of the tokens and finally predict the next number in the sequence, however, what the model learned is that:
-For a given set of numbers `s`, and the ending number `n` the prediction should be `p`.
-For this reason, both the inputs: [4,3,5,2] and [5,4,3,2] are the same and hence it predicted 1. (Because latter was learned during the training time).
-
-The model never learned or processed any positional information. All this time the model was just trying to portray itself to be understanding the positional information, while it was just somehow memorising the inputs and outputs.
-
-<div class="img-wrap">
-  <img src="{{ '/assets/images/FFD722BE-C5B9-4562-B015-397C44E8B609.webp' | relative_url }}" alt="ddTeD98MgS3gjmdecAugi8rsaOqLYtDBbEWT33Ur5qA.jpg.webp">
-</div>
-(Dog portraying itself as a lion, just like our model…)
+5,4,3,2  
+9,0,1,2  
+5,6,7,8  
+1,0,9,8  
+Then it totally makes sense to predict whatever it predicted. Which means that the predictions are not just random predictions.  
+We wanted the model to understand the relative positions of the tokens and finally predict the next number in the sequence, however, what the model learnt is that:  
+For a given set of numbers `s`, and the ending number `n` the prediction should be `p`.  
+For this reason, model sees both the inputs: [4,3,5,2] and [5,4,3,2] as the same since they both have same set of numbers and are ending with the same number, and hence it predicted 1. (Because latter was learned during the training time).
 
 
-
-So I thought of using some dataset where just memorising the available characters is not enough: Palindromes.
+So I thought of increasing the complexity of the dataset such that just memorising the available characters is not enough: *Palindromes*
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/D1C2F513-AFFF-411F-B993-7D4FBD6FC43C.jpeg' | relative_url }}" alt="Hey, are you">
@@ -161,6 +154,15 @@ Most of the model’s prediction were just random guesses:
 </div>
 
 Generating a palindrome is not so different/difficult task from generating the next number in a sequence, but it excels at one and fails at another.
+
+
+*All this time the model never learned or processed any positional information. It was just giving an illusion of understanding the positional information, while it was just somehow memorising the inputs and outputs.*
+
+<div class="img-wrap">
+  <img src="{{ '/assets/images/FFD722BE-C5B9-4562-B015-397C44E8B609.webp' | relative_url }}" alt="ddTeD98MgS3gjmdecAugi8rsaOqLYtDBbEWT33Ur5qA.jpg.webp">
+</div>
+(Dog portraying itself as a lion, just like our model trying to say that it understands the positions)
+
 
 <h2 id="model-2">Model 2 Description:</h2>
 
