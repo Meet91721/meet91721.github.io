@@ -111,14 +111,14 @@ But before concluding, let us try some random and non sequential inputs:
 
 Both of these are invalid and out of the training dataset, and it seems like the prediction is also some random token.  
 Somehow the predictions in try 1 is predicted with very high probabilities, while the 2nd trial was predicted with relatively lesser probabilities.  
-At the first glance it looks like these are all just some random prediction.
-However, if we change the sequence of the input data in try1 and rewrite it like this:
+At the first glance it looks like these are all just some random prediction.  
+However, if we change the sequence of the input data in try1 and rewrite it like this:  
 5,4,3,2  
 9,0,1,2  
 5,6,7,8  
 1,0,9,8  
 Then it totally makes sense to predict whatever it predicted. Which means that the predictions are not just random predictions.  
-We wanted the model to understand the relative positions of the tokens and finally predict the next number in the sequence, however, what the model learnt is that:  
+We wanted the model to understand the relative positions of the tokens and finally predict the next number in the sequence, however, what the model learned is that:  
 For a given set of numbers `s`, and the ending number `n` the prediction should be `p`.  
 For this reason, model sees both the inputs: [4,3,5,2] and [5,4,3,2] as the same since they both have same set of numbers and are ending with the same number, and hence it predicted 1. (Because latter was learned during the training time).
 
@@ -172,9 +172,23 @@ Now we will introduce the positional embeddings in our model
   <img src="{{ '/assets/images/3BD7DFF8-CC29-44B2-91AF-046C5F4ADB74.png' | relative_url }}" alt="Input sequence">
 </div>
 
+**Torch Code:**
+<div class="model-diff-code">
+{% highlight python %}
+class Model(nn.Module):
+    def __init__(self, vocab_size, embedding_dim):
+        super(Model, self).__init__()
+        self.embedding = nn.Embedding(vocab_size, embedding_dim)
+        self.positional_embedding = nn.Parameter(torch.randn(size=(4,embedding_dim,)))
+        self.attention = nn.MultiheadAttention(embedding_dim, num_heads=1, batch_first=True)
+        self.fc = nn.Linear(embedding_dim, vocab_size)
 
-<div class="img-wrap">
-  <img src="{{ '/assets/images/139F07C7-93C7-41E4-A015-46FE675B88AB.png' | relative_url }}" alt="_init_(self, vocab_size, enbedding_din):">
+    def forward(self, x):
+        embedded = self.embedding(x) + self.positional_embedding
+        attn_output, attn_output_weights = self.attention(embedded, embedded, embedded)
+        output = self.fc(attn_output)
+        return output, attn_output_weights
+{% endhighlight %}
 </div>
 
 With a learning rate of 1e-2 and trained for 5000 epochs, the model achieved the minimum loss of 0.002.
@@ -200,22 +214,24 @@ For the sequence: [0,3,6,3], it is supposed to pay the highest attention to the 
 <div class="img-wrap">
   <img src="{{ '/assets/images/A530A72E-A1A5-467C-8320-337A7A544CB6.png' | relative_url }}" alt="Seq: tensor([0, 3, 6, 3], device='cuda:0') -> Target: 0, Pred: 0">
 </div>
-As we can see that for the last query token 3 the highest score was given to the first key token 0.
+As we can see that for the last query token 3 the highest score was given to the first key token 0.  
 
+___
 Now, let us see and example of repetition:
 
-For a sequence [0,7,0,7], there are 2 zeroes present in the input but the model correctly pays highest attention to the first 0 and ignores the 0 at 3rd position.
+For a sequence [0,7,0,7], there are 2 zeroes present in the input but the model correctly pays highest attention to the first 0 and ignores the 0 at 3rd position.  
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/A47C0630-665A-4600-8C0D-DF314D94449B.png' | relative_url }}" alt="Seq: tensor([O, 7, 0, 7], device='cuda:0') -> Target: 0, Pred: 0">
 </div>
 
-An example for predicting last second token:
-Input: [10,2,5,2]
-As mentioned above, 10 is just a padding token and can be ignored.
-The elements in sequence are just 2,5,2
-Which means that it has to next predict 5.
-Looking at the attention scores, it can be seen that it paid highest attention to the token 5.
+___
+An example for predicting last second token:  
+Input: [10,2,5,2]  
+As mentioned above, 10 is just a padding token and can be ignored.  
+The elements in sequence are just 2,5,2  
+Which means that it has to next predict 5.  
+Looking at the attention scores, it can be seen that it paid highest attention to the token 5.  
 
 <div class="img-wrap">
   <img src="{{ '/assets/images/08154565-5AED-4109-94FB-16A38C5CC4E8.png' | relative_url }}" alt="Seq: tensor([10, 2, 5, 2], device='cuda:0') -> Target: 5, Pred: 5">

@@ -104,6 +104,20 @@ layout: default
   }
 
   /* Comprehensive Syntax Highlighting (GitHub-like) */
+  .highlight .hll {
+    display: block;
+    margin: 0 -16px;
+    padding: 0 16px;
+    background-color: #d8f7df !important;
+    box-shadow: inset 4px 0 0 #2da44e;
+  } /* Diff/highlighted line */
+  .model-diff-code .code-line-diff {
+    display: block;
+    margin: 0 -16px;
+    padding: 0 16px;
+    background-color: #d8f7df !important;
+    box-shadow: inset 4px 0 0 #2da44e;
+  }
   .highlight .c { color: #6e7781; font-style: italic; } /* Comment */
   .highlight .c1 { color: #6e7781; font-style: italic; } /* Comment.Single */
   .highlight .ch { color: #6e7781; font-style: italic; } /* Comment.Hashbang */
@@ -217,3 +231,18 @@ layout: default
   </article>
 </div>
 
+<script>
+  document.querySelectorAll(".model-diff-code pre code").forEach((codeBlock) => {
+    const lines = codeBlock.innerHTML.split("\n");
+
+    codeBlock.innerHTML = lines
+      .map((line) => {
+        if (!line.includes("positional_embedding")) {
+          return line;
+        }
+
+        return `<span class="code-line-diff">${line}</span>`;
+      })
+      .join("\n");
+  });
+</script>
