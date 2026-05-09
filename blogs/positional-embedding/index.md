@@ -246,7 +246,7 @@ These experiments used simple numbers and small models so that anyone can easily
 But how is positional embedding used in case of natural language? (Note that the below examples are inspired from a friend who was inspired from 3b1b video)
 
 In the case of Adjectives
-Consider the English sentence: "The quick brown fox over the lazy dog."
+Consider the English sentence: "The quick brown fox jumps over the lazy dog."
 
 here if we would visualise the attention scores (assuming bidirectional transformer architecture), the adjective tokens "quick" and "brown" will pay attention to the token "fox" and the adjective token "lazy" will pay attention to "dog".
 
