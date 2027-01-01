@@ -1,0 +1,67 @@
+---
+layout: default
+title: "Meet Amin - Contacts"
+---
+
+<style>
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .contact-list li {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    padding: 6px 0;
+  }
+
+  .contact-label {
+    color: #555;
+  }
+
+  .contact-list a {
+    color: #0b57d0;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    word-break: break-word;
+  }
+
+  .contact-list a:hover {
+    color: #063a8a;
+  }
+
+  @media (max-width: 480px) {
+    .contact-list li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding: 8px 0;
+    }
+  }
+</style>
+
+<ul class="contact-list">
+  <li>
+    <span class="contact-label">Email</span>
+    <a href="mailto:ma91721@gmail.com">ma91721@gmail.com</a>
+  </li>
+  <li>
+    <span class="contact-label">GitHub</span>
+    <a href="https://github.com/Meet91721" target="_blank" rel="noopener noreferrer">github.com/Meet91721</a>
+  </li>
+  <li>
+    <span class="contact-label">LinkedIn</span>
+    <a href="https://www.linkedin.com/in/meet-amin-1a6a7b20b/" target="_blank" rel="noopener noreferrer">linkedin.com/in/meet-amin-1a6a7b20b</a>
+  </li>
+  <li>
+    <span class="contact-label">Codeforces</span>
+    <a href="https://codeforces.com/profile/MeetAmin" target="_blank" rel="noopener noreferrer">codeforces.com/profile/MeetAmin</a>
+  </li>
+  <li>
+    <span class="contact-label">LeetCode</span>
+    <a href="https://leetcode.com/u/ma91721/" target="_blank" rel="noopener noreferrer">leetcode.com/u/ma91721</a>
+  </li>
+</ul>

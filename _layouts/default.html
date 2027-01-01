@@ -52,7 +52,8 @@
 
     .menu {
       display: flex;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 8px 20px;
       font-size: 1rem;
       line-height: 1.4;
     }
@@ -114,6 +115,8 @@
       <nav class="menu" aria-label="Primary">
         <a href="/" {% if page.url == "/" %}class="active" aria-current="page"{% endif %}>Home</a>
         <a href="/blogs/" {% if page.url contains "/blogs/" %}class="active" aria-current="page"{% endif %}>Blogs</a>
+        <a href="/oss/" {% if page.url contains "/oss/" %}class="active" aria-current="page"{% endif %}>OSS Contributions</a>
+        <a href="/contacts/" {% if page.url contains "/contacts/" %}class="active" aria-current="page"{% endif %}>Contacts</a>
       </nav>
     </header>
 

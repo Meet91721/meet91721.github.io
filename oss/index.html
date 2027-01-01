@@ -1,0 +1,237 @@
+---
+layout: default
+title: "Meet Amin - OSS Contributions"
+---
+
+<style>
+  .oss-repo-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+
+  .oss-repo-name {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .oss-repo-name a {
+    color: #111;
+    text-decoration: none;
+    border-bottom: 1px solid #cfcfcf;
+    padding-bottom: 1px;
+  }
+
+  .oss-repo-name a:hover {
+    color: #0b57d0;
+    border-bottom-color: #0b57d0;
+  }
+
+  .oss-repo-meta {
+    font-size: 0.88rem;
+    color: #666;
+  }
+
+  .oss-ledger {
+    border-top: 1px solid #d9d9d9;
+  }
+
+  .oss-head,
+  .oss-row {
+    display: grid;
+    grid-template-columns: minmax(185px, 33%) 1fr;
+    gap: 20px;
+    align-items: baseline;
+  }
+
+  .oss-head {
+    padding: 10px 10px;
+    margin: 0 -10px;
+    border-bottom: 1px solid #d9d9d9;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666;
+  }
+
+  .oss-row {
+    padding: 16px 10px;
+    margin: 0 -10px;
+    border-bottom: 1px solid #ececec;
+    border-radius: 4px;
+    transition: background-color 0.14s ease;
+  }
+
+  .oss-row:last-child {
+    border-bottom: none;
+  }
+
+  .oss-row:hover {
+    background-color: #fafafa;
+  }
+
+  .pr-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pr-primary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pr-link {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #0b57d0;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .pr-link:hover {
+    color: #063a8a;
+    border-bottom-color: #063a8a;
+  }
+
+  .pr-badge {
+    display: inline-block;
+    padding: 1px 7px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: #444;
+    background: #f3f4f6;
+    border: 1px solid #d8dce2;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+
+  .pr-sub {
+    font-size: 0.84rem;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  .pr-sub a {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.82rem;
+    color: #444;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .pr-sub a:hover {
+    color: #0b57d0;
+  }
+
+  .desc-col {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #1f1f1f;
+  }
+
+  .desc-col code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.86em;
+    background: #f6f8fa;
+    padding: 0.12em 0.35em;
+    border-radius: 4px;
+  }
+
+  .metric {
+    font-weight: 700;
+    color: #111;
+  }
+
+  @media (max-width: 500px) {
+    .oss-repo-bar {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .oss-head {
+      display: none;
+    }
+
+    .oss-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 14px 6px;
+      margin: 0 -6px;
+    }
+  }
+</style>
+
+<section aria-label="OSS Contributions">
+  <div class="oss-repo-bar">
+    <h2 class="oss-repo-name">
+      <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">ggml-org/llama.cpp</a>
+    </h2>
+    <span class="oss-repo-meta">4 merged contributions</span>
+  </div>
+
+  <div class="oss-ledger" role="table" aria-label="llama.cpp pull requests">
+    <div class="oss-head" role="row">
+      <span role="columnheader">Pull Request</span>
+      <span role="columnheader">Improvement</span>
+    </div>
+
+    <div class="oss-row" role="row">
+      <div class="pr-col" role="cell">
+        <div class="pr-primary">
+          <a class="pr-link" href="https://github.com/ggml-org/llama.cpp/pull/33578" target="_blank" rel="noopener noreferrer">llama.cpp#33578</a>
+        </div>
+        <span class="pr-sub">DeepSeek-V4.1 · Dec 2026</span>
+      </div>
+      <p class="desc-col" role="cell">
+        Skipped compute for tokens outside the 128-token SWA window after layer 20, speeding up prompt processing by <span class="metric">2.1x–3.2x</span>.
+      </p>
+    </div>
+
+    <div class="oss-row" role="row">
+      <div class="pr-col" role="cell">
+        <div class="pr-primary">
+          <a class="pr-link" href="https://github.com/ggml-org/llama.cpp/pull/32342" target="_blank" rel="noopener noreferrer">llama.cpp#32342</a>
+        </div>
+        <span class="pr-sub">Gemma 4 · Nov 2026</span>
+      </div>
+      <p class="desc-col" role="cell">
+        Extended Gemma 4 E2B/E4B non-output token pruning to multi-sequence queries, accelerating batched prompt processing by <span class="metric">~3x</span>.
+      </p>
+    </div>
+
+    <div class="oss-row" role="row">
+      <div class="pr-col" role="cell">
+        <div class="pr-primary">
+          <a class="pr-link" href="https://github.com/ggml-org/llama.cpp/pull/31356" target="_blank" rel="noopener noreferrer">llama.cpp#31356</a>
+          <span class="pr-badge">co-authored</span>
+        </div>
+        <span class="pr-sub">Original PR: <a href="https://github.com/ggml-org/llama.cpp/pull/29189" target="_blank" rel="noopener noreferrer">#29189</a> · Nov 2026</span>
+      </div>
+      <p class="desc-col" role="cell">
+        Pruned unused prompt tokens before KV-shared layers in Gemma 4 E2B/E4B, delivering <span class="metric">~2.8x</span> (E2B) and <span class="metric">~1.6x</span> (E4B) faster prompt processing.
+      </p>
+    </div>
+
+    <div class="oss-row" role="row">
+      <div class="pr-col" role="cell">
+        <div class="pr-primary">
+          <a class="pr-link" href="https://github.com/ggml-org/llama.cpp/pull/18433" target="_blank" rel="noopener noreferrer">llama.cpp#18433</a>
+        </div>
+        <span class="pr-sub">CUDA · Jan 2026</span>
+      </div>
+      <p class="desc-col" role="cell">
+        Replaced <code>INT_MAX</code> with <code>SIZE_MAX</code> in the <code>ggml_cuda_cpy</code> assertion, fixing crashes on &gt;2 GB CUDA copies (&gt;131k token contexts).
+      </p>
+    </div>
+  </div>
+</section>
